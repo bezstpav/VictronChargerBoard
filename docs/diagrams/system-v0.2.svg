@@ -76,7 +76,7 @@
 <text x="440" y="255" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">MultiPlus-II</text>
 <text x="440" y="288" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Victron 48/3000/35</text>
 <rect x="840" y="178" width="290" height="140" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
-<text x="860" y="213" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">AUXILIARY CHARGER</text>
+<text x="860" y="213" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">DEFAULT AUXILIARY</text>
 <text x="860" y="255" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Mean Well</text>
 <text x="860" y="288" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">NPP-1700-48</text>
 <rect x="1250" y="108" width="302" height="300" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
@@ -144,7 +144,7 @@
 <text x="1096" y="647" fill="#bcd6e9" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">H1</text>
 <path d="M74 665 L1131 665" stroke="#40607b" stroke-width="2" fill="none"/>
 <text x="76" y="712" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Victron Charger Board   /   v0.2   ·   STM32G0B1</text>
-<text x="76" y="752" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">Local control   ·   optional ESP32-C3 for Wi-Fi   ·   isolated external Modbus RTU</text>
+<text x="76" y="752" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">Native USB-C 2   ·   isolated CAN   ·   isolated Modbus RTU   ·   optional ESP32-C3</text>
 <text x="76" y="797" fill="#c5deed" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Generator charging target · MultiPlus-II first, then Mean Well within GX limits.</text>
 <rect x="1310" y="611" width="242" height="222" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
 <text x="1330" y="646" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">SUPERVISION</text>
@@ -159,9 +159,9 @@
 <path fill="#1963ae" d="M1158 763 l16.0 -8.0 l-0.0 16.0 Z"/>
 <path fill="#1963ae" d="M1310 763 l-16.0 8.0 l-0.0 -16.0 Z"/>
 <text x="1234" y="742" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">VE.Direct</text>
-<text x="1234" y="795" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">2 UARTs</text>
+<text x="1234" y="795" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">USB-C 1 / UART</text>
 <rect x="48" y="866" width="1504" height="94" rx="12" fill="#e6edf5" stroke="none" stroke-width="1.5"/>
 <text x="72" y="904" fill="#7046a5" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">v0.2   /   PROPOSED</text>
-<text x="346" y="904" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Dedicated USB bridge and physical UART. Select one GX control source at a time.</text>
-<text x="72" y="940" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">H1 position and BMS link require confirmation. VE.Direct emulation and DVCC control await testing. Protection and transfer switching omitted.</text>
+<text x="346" y="904" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Other sites can use a Huawei R4850G2 instead of Mean Well via isolated CAN and K104.</text>
+<text x="72" y="940" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Three ideal diodes combine external 5 V and both USB-C inputs. Confirm H1 and BMS wiring. Charger control and DVCC await testing.</text>
 </g></svg>

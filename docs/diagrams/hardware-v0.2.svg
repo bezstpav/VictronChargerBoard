@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc"><title id="title">Victron Charger Board v0.2</title><desc id="desc">Hardware block diagram. Communication interfaces on the left, sensing and relay control on the right, power distribution below.</desc>
-<rect x="0" y="0" width="1600" height="1120" rx="0" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1430" viewBox="0 0 1600 1430" role="img" aria-labelledby="title desc"><title id="title">Victron Charger Board v0.2</title><desc id="desc">Hardware block diagram. Communication interfaces on the left, sensing and relay control on the right, power distribution below.</desc>
+<rect x="0" y="0" width="1600" height="1430" rx="0" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
 <text x="48" y="48" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">VICTRON CHARGER BOARD    /    HARDWARE</text>
 <text x="46" y="102" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="46" font-weight="700" text-anchor="start">STM32 local control + optional Wi-Fi</text>
 <rect x="1130" y="34" width="422" height="68" rx="12" fill="#7046a5" stroke="none" stroke-width="1.5"/>
@@ -7,16 +7,16 @@
 <text x="1240" y="75" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">PROPOSAL  /  UNVALIDATED</text>
 <text x="48" y="155" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">COMMUNICATION &amp; SERVICE</text>
 <text x="1112" y="155" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">MEASUREMENT &amp; CONTROL</text>
-<rect x="553" y="177" width="494" height="681" rx="18" fill="#142e46" stroke="none" stroke-width="1.5"/>
+<rect x="553" y="177" width="494" height="821" rx="18" fill="#142e46" stroke="none" stroke-width="1.5"/>
 <text x="800" y="148" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle">STM32G0B1CBT6  ·  LQFP48 GP</text>
-<path d="M800 197 L800 837" stroke="#38556b" stroke-width="2" fill="none"/>
+<path d="M800 197 L800 977" stroke="#38556b" stroke-width="2" fill="none"/>
 <path d="M575 307 L1025 307" stroke="#38556b" stroke-width="2" fill="none"/>
 <path d="M575 447 L1025 447" stroke="#38556b" stroke-width="2" fill="none"/>
 <path d="M575 587 L1025 587" stroke="#38556b" stroke-width="2" fill="none"/>
 <path d="M575 727 L1025 727" stroke="#38556b" stroke-width="2" fill="none"/>
 <rect x="48" y="177" width="440" height="120" rx="12" fill="white" stroke="#d4dfe8" stroke-width="1.5"/>
 <rect x="49" y="192" width="6" height="90" rx="3" fill="#1963ae" stroke="none" stroke-width="1.5"/>
-<text x="70" y="213" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">Cerbo GX  ·  USB-C</text>
+<text x="70" y="213" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">Cerbo GX  ·  USB-C 1</text>
 <text x="70" y="246" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">CH340N  /  VE.Direct over USB</text>
 <text x="70" y="275" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Dedicated UART to the USB bridge</text>
 <path d="M488 237 L553 237" stroke="#1963ae" stroke-width="3" fill="none"/>
@@ -95,9 +95,9 @@
 <text x="1022" y="540" fill="#bcd6e9" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="end">PB13 / PB14  ·  PC13</text>
 <rect x="1112" y="597" width="440" height="120" rx="12" fill="white" stroke="#d4dfe8" stroke-width="1.5"/>
 <rect x="1113" y="612" width="6" height="90" rx="3" fill="#a24818" stroke="none" stroke-width="1.5"/>
-<text x="1134" y="633" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">MultiPlus &amp; Mean Well</text>
+<text x="1134" y="633" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">MultiPlus &amp; auxiliary charger</text>
 <text x="1134" y="666" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">ULN2003LV  →  K101 and K104</text>
-<text x="1134" y="695" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Remote on/off  ·  dry contacts</text>
+<text x="1134" y="695" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">K104  ·  Mean Well or Huawei enable</text>
 <path d="M1047 657 L1112 657" stroke="#a24818" stroke-width="3" fill="none"/>
 <path fill="#a24818" d="M1112 657 l-13 -7 v14 Z"/>
 <text x="1022" y="650" fill="#ffffff" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end">K1_CMD / MW_CMD</text>
@@ -111,15 +111,74 @@
 <path fill="#a24818" d="M1112 797 l-13 -7 v14 Z"/>
 <text x="1022" y="790" fill="#ffffff" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end">K2_CMD / K3_CMD</text>
 <text x="1022" y="820" fill="#bcd6e9" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="end">PB2 / PB12</text>
-<rect x="48" y="878" width="1504" height="83" rx="12" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+
+<path d="M575 867 L1025 867" stroke="#38556b" stroke-width="2" fill="none"/>
+<rect x="48" y="877" width="440" height="120" rx="12" fill="white" stroke="#d4dfe8" stroke-width="1.5"/>
+<rect x="49" y="892" width="6" height="90" rx="3" fill="#1963ae" stroke="none" stroke-width="1.5"/>
+<text x="70" y="913" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">USB-C 2  ·  STM32</text>
+<text x="70" y="946" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Native USB FS  ·  device mode</text>
+<text x="70" y="975" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">PD3 senses VBUS before diode 3</text>
+<path d="M488 937 L553 937" stroke="#1963ae" stroke-width="3" fill="none"/>
+<path fill="#1963ae" d="M488 937 l13 -7 v14 Z"/>
+<path fill="#1963ae" d="M553 937 l-13 -7 v14 Z"/>
+<text x="578" y="930" fill="#ffffff" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">USB D− / D+</text>
+<text x="578" y="960" fill="#bcd6e9" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">PA11 / PA12</text>
+<rect x="1112" y="877" width="440" height="120" rx="12" fill="white" stroke="#d4dfe8" stroke-width="1.5"/>
+<rect x="1113" y="892" width="6" height="90" rx="3" fill="#1963ae" stroke="none" stroke-width="1.5"/>
+<text x="1134" y="913" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">Isolated CAN  ·  R4850G2 option</text>
+<text x="1134" y="946" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">125 kbit/s  ·  29-bit IDs  ·  isolated DC/DC</text>
+<text x="1134" y="975" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">CANH / CANL / CAN_ISO_GND / NC</text>
+<path d="M1047 937 L1112 937" stroke="#1963ae" stroke-width="3" fill="none"/>
+<path fill="#1963ae" d="M1047 937 l13 -7 v14 Z"/>
+<path fill="#1963ae" d="M1112 937 l-13 -7 v14 Z"/>
+<text x="1022" y="930" fill="#ffffff" font-family="Liberation Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end">FDCAN1  ·  AF3</text>
+<text x="1022" y="960" fill="#bcd6e9" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="end">PB8 / PB9  ·  120 Ω opt.</text>
+<g transform="translate(0 140)"><rect x="48" y="878" width="1504" height="83" rx="12" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
 <text x="70" y="909" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">SERVICE</text>
 <text x="70" y="939" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">USART5  PB3 / PB4   ·   SWD  PA13 / PA14</text>
 <text x="569" y="909" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">GENERATOR FEEDBACK</text>
 <text x="569" y="939" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">PC6  ·  optocoupler, NO contact   /   PC7 spare</text>
-<text x="1068" y="909" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">RESERVED</text>
-<text x="1068" y="939" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">USB  PA11 / PA12   ·   CAN  PB8 / PB9</text>
-<rect x="48" y="980" width="1504" height="102" rx="12" fill="white" stroke="#d4dfe8" stroke-width="1.5"/>
-<text x="70" y="1021" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">POWER</text>
-<text x="208" y="1021" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Protected 5 V  →  3.3 V regulator  →  STM32 and optional ESP32-C3</text>
-<text x="208" y="1056" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">PA6 monitors fused 5 V through a divider. Verify peak demand with both isolated buses active.</text>
+<text x="1068" y="909" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">FREE GPIO</text>
+<text x="1068" y="939" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">PF0 / PF1   ·   PD0 / PD2</text>
+</g>
+<text x="48" y="1141" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">POWER   /   THREE INDEPENDENT 5 V INPUTS</text>
+<rect x="48" y="1163" width="330" height="54" rx="10" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="213.0" y="1197" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">External 5 V terminal</text>
+<rect x="440" y="1163" width="230" height="54" rx="10" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="555.0" y="1197" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Ideal diode 1</text>
+<path d="M378 1190 L440 1190" stroke="#a24818" stroke-width="3" fill="none"/>
+<path fill="#a24818" d="M440 1190 l-13 -7 v14 Z"/>
+<path d="M670 1190 L750 1190" stroke="#a24818" stroke-width="3" fill="none"/>
+<path fill="#a24818" d="M750 1190 l-13 -7 v14 Z"/>
+<rect x="48" y="1237" width="330" height="54" rx="10" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="213.0" y="1271" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">USB-C 1  ·  GX VBUS</text>
+<rect x="440" y="1237" width="230" height="54" rx="10" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="555.0" y="1271" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Ideal diode 2</text>
+<path d="M378 1264 L440 1264" stroke="#a24818" stroke-width="3" fill="none"/>
+<path fill="#a24818" d="M440 1264 l-13 -7 v14 Z"/>
+<path d="M670 1264 L750 1264" stroke="#a24818" stroke-width="3" fill="none"/>
+<path fill="#a24818" d="M750 1264 l-13 -7 v14 Z"/>
+<rect x="48" y="1311" width="330" height="54" rx="10" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="213.0" y="1345" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">USB-C 2  ·  STM32 VBUS</text>
+<rect x="440" y="1311" width="230" height="54" rx="10" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="555.0" y="1345" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Ideal diode 3</text>
+<path d="M378 1338 L440 1338" stroke="#a24818" stroke-width="3" fill="none"/>
+<path fill="#a24818" d="M440 1338 l-13 -7 v14 Z"/>
+<path d="M670 1338 L750 1338" stroke="#a24818" stroke-width="3" fill="none"/>
+<path fill="#a24818" d="M750 1338 l-13 -7 v14 Z"/>
+<path d="M750 1190 L750 1338" stroke="#a24818" stroke-width="4" fill="none"/>
+<path d="M750 1264 L818 1264" stroke="#a24818" stroke-width="3" fill="none"/>
+<path fill="#a24818" d="M818 1264 l-13 -7 v14 Z"/>
+<text x="784" y="1231" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">VIN_OR</text>
+<rect x="818" y="1237" width="154" height="54" rx="12" fill="#142e46" stroke="none" stroke-width="1.5"/>
+<text x="895.0" y="1271" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Fuse</text>
+<rect x="1034" y="1237" width="168" height="54" rx="12" fill="#142e46" stroke="none" stroke-width="1.5"/>
+<text x="1118.0" y="1271" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">+5 V</text>
+<rect x="1264" y="1237" width="288" height="54" rx="12" fill="#142e46" stroke="none" stroke-width="1.5"/>
+<text x="1408.0" y="1271" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">3.3 V regulator</text>
+<path d="M972 1264 L1034 1264" stroke="#a24818" stroke-width="3" fill="none"/>
+<path fill="#a24818" d="M1034 1264 l-13 -7 v14 Z"/>
+<path d="M1202 1264 L1264 1264" stroke="#a24818" stroke-width="3" fill="none"/>
+<path fill="#a24818" d="M1264 1264 l-13 -7 v14 Z"/>
+<text x="818" y="1346" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">PA6 monitors fused +5 V. CAN has its own isolated supply and return.</text>
 </svg>

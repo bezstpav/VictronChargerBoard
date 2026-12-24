@@ -16,4 +16,4 @@ The [v0.1 controller](hardware.md) shares one UART between the USB bridge and ph
 
 ![v0.2 grid-connected system and backup generator charging](diagrams/system-v0.2.svg)
 
-The [STM32 proposal](future/v0.2-stm32-pinout.md) adds separate VE.Direct UARTs, generator running feedback on PC6 and isolated external Modbus RTU. An optional ESP32-C3 provides network services. The power system is unchanged.
+The [STM32 proposal](future/v0.2-stm32-pinout.md) adds separate VE.Direct UARTs, generator running feedback on PC6 and isolated external Modbus RTU. An optional ESP32-C3 provides network services. USB-C 1 retains the GX bridge. USB-C 2 connects directly to the STM32. Both ports and the external 5 V input feed the board through separate ideal diodes. The isolated CAN port is separate from the battery BMS connection. The diagram shows the default Mean Well installation. Other sites can use the [Huawei R4850G2 option](future/v0.2-stm32-pinout.md#isolated-can-and-auxiliary-charger-options) with a dedicated CAN link and a verified K104 enable harness. The site charging paths remain unchanged.
