@@ -1,5 +1,9 @@
 # v0.1 hardware map
 
+![Victron Charger Board v0.1 hardware block diagram](diagrams/hardware-v0.1.svg)
+
+[View the complete v0.1 system](diagrams/system-v0.1.svg) · [Compare revisions](system.md)
+
 Pin numbers follow the EasyEDA pads. Check pin 1 on the board before wiring. NC means normally closed on a relay and unused on a data connector.
 
 ## Field wiring

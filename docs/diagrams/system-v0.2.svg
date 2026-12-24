@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1470" viewBox="0 0 1600 1470" role="img" aria-labelledby="title desc"><title id="title">Grid-connected system v0.2</title><desc id="desc">The main system is 2 × three-phase. The generator supplies a separate backup MultiPlus-II which feeds the auxiliary Mean Well charger. Both charge the 48 V battery. The Cerbo GX communicates with the BMS and the controller board.</desc>
+<rect x="0" y="0" width="1600" height="1470" rx="0" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="48" y="48" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">VICTRON CHARGER BOARD    /    SYSTEM OVERVIEW</text>
+<text x="46" y="106" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="46" font-weight="700" text-anchor="start">Grid-connected system  /  v0.2</text>
+<path d="M1045 86 L1071 86" stroke="#a24818" stroke-width="5" fill="none"/>
+<text x="1080" y="92" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">AC power</text>
+<path d="M1214 86 L1240 86" stroke="#007769" stroke-width="5" fill="none"/>
+<text x="1249" y="92" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">DC power</text>
+<path d="M1383 86 L1409 86" stroke="#1963ae" stroke-width="5" fill="none"/>
+<text x="1418" y="92" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">GX / control</text>
+<text x="48" y="155" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">SOLAR CHARGING</text>
+<text x="640" y="155" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">NORMAL OPERATION    /    GRID-CONNECTED</text>
+<rect x="48" y="180" width="244" height="56" rx="12" fill="#deeee9" stroke="none" stroke-width="1.5"/>
+<text x="170" y="216" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">PV input 1</text>
+<polyline points="170,236 170,274" stroke="#007769" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path fill="#007769" d="M170 274 l-8.0 -16.0 l16.0 0.0 Z"/>
+<rect x="48" y="274" width="244" height="93" rx="13" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="170" y="312" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle">MPPT 1</text>
+<text x="170" y="343" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle">GX controlled</text>
+<polyline points="108,367 108,466" stroke="#007769" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path fill="#007769" d="M108 466 l-8.0 -16.0 l16.0 0.0 Z"/>
+<rect x="338" y="180" width="244" height="56" rx="12" fill="#deeee9" stroke="none" stroke-width="1.5"/>
+<text x="460" y="216" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">PV input 2</text>
+<polyline points="460,236 460,274" stroke="#007769" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path fill="#007769" d="M460 274 l-8.0 -16.0 l16.0 0.0 Z"/>
+<rect x="338" y="274" width="244" height="93" rx="13" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="460" y="312" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle">MPPT 2</text>
+<text x="460" y="343" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle">GX controlled</text>
+<polyline points="398,367 398,466" stroke="#007769" stroke-width="5" fill="none" stroke-linejoin="round" />
+<path fill="#007769" d="M398 466 l-8.0 -16.0 l16.0 0.0 Z"/>
+<rect x="640" y="180" width="219" height="140" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="660" y="215" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">UTILITY</text>
+<text x="660" y="257" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Grid</text>
+<text x="660" y="290" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Three-phase AC</text>
+<rect x="935" y="180" width="310" height="140" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="955" y="215" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">MAIN SYSTEM</text>
+<text x="955" y="257" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">2 × three-phase</text>
+<text x="955" y="290" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Normal site supply</text>
+<rect x="1320" y="180" width="232" height="140" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="1340" y="215" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">DISTRIBUTION</text>
+<text x="1340" y="257" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Site loads</text>
+<text x="1340" y="290" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">AC consumers</text>
+<path d="M859 250 L935 250" stroke="#a24818" stroke-width="6" fill="none"/>
+<polyline points="1245,250 1320,250" stroke="#a24818" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path fill="#a24818" d="M1320 250 l-16.0 8.0 l-0.0 -16.0 Z"/>
+<polyline points="1090,466 1090,320" stroke="#007769" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path fill="#007769" d="M1090 466 l-8.0 -16.0 l16.0 0.0 Z"/>
+<path fill="#007769" d="M1090 320 l8.0 16.0 l-16.0 0.0 Z"/>
+<path d="M108 466 L1401 466" stroke="#007769" stroke-width="6" fill="none"/>
+<polyline points="1401,466 1401,528" stroke="#007769" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path fill="#007769" d="M1401 466 l8.0 16.0 l-16.0 0.0 Z"/>
+<path fill="#007769" d="M1401 528 l-8.0 -16.0 l16.0 0.0 Z"/>
+<rect x="102" y="460" width="12" height="12" rx="6" fill="#007769" stroke="none" stroke-width="1.5"/>
+<rect x="392" y="460" width="12" height="12" rx="6" fill="#007769" stroke="none" stroke-width="1.5"/>
+<rect x="1084" y="460" width="12" height="12" rx="6" fill="#007769" stroke="none" stroke-width="1.5"/>
+<rect x="1182" y="460" width="12" height="12" rx="6" fill="#007769" stroke="none" stroke-width="1.5"/>
+<text x="728" y="449" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">48 V DC bus</text>
+<rect x="389" y="388" width="18" height="15" rx="0" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<rect x="1081" y="388" width="18" height="15" rx="0" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<polyline points="1576,1044 1576,396 223,396 223,367" stroke="#1963ae" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path fill="#1963ae" d="M223 367 l8.0 16.0 l-16.0 0.0 Z"/>
+<polyline points="513,396 513,367" stroke="#1963ae" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path fill="#1963ae" d="M513 367 l8.0 16.0 l-16.0 0.0 Z"/>
+<rect x="508" y="391" width="10" height="10" rx="4" fill="#1963ae" stroke="none" stroke-width="1.5"/>
+<text x="810" y="382" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Cerbo GX control of both MPPTs</text>
+<path d="M1552 1044 L1576 1044" stroke="#1963ae" stroke-width="3" fill="none"/>
+<text x="48" y="535" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">BACKUP ONLY    /    GENERATOR CHARGING</text>
+<text x="48" y="566" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">The separate MultiPlus-II serves as an emergency backup or charger.</text>
+<g transform="translate(0 420)">
+<rect x="48" y="178" width="255" height="140" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="68" y="213" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">AC SOURCE</text>
+<text x="68" y="255" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Generator</text>
+<text x="68" y="288" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Manual or remote start</text>
+<rect x="420" y="178" width="300" height="140" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="440" y="213" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">BACKUP / CHARGER</text>
+<text x="440" y="255" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">MultiPlus-II</text>
+<text x="440" y="288" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Victron 48/3000/35</text>
+<rect x="840" y="178" width="290" height="140" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="860" y="213" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">AUXILIARY CHARGER</text>
+<text x="860" y="255" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Mean Well</text>
+<text x="860" y="288" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">NPP-1700-48</text>
+<rect x="1250" y="108" width="302" height="300" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="1270" y="143" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">ENERGY STORAGE</text>
+<text x="1270" y="185" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Pylontech</text>
+<text x="1270" y="218" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">48 V battery bank</text>
+<rect x="1270" y="276" width="262" height="95" rx="10" fill="#e5f4f0" stroke="#007769" stroke-width="1.5"/>
+<text x="1401" y="312" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Battery management</text>
+<text x="1401" y="345" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">BMS</text>
+<polyline points="303,247 420,247" stroke="#a24818" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path fill="#a24818" d="M420 247 l-16.0 8.0 l-0.0 -16.0 Z"/>
+<text x="361.5" y="226" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">AC-IN</text>
+<polyline points="720,247 840,247" stroke="#a24818" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path fill="#a24818" d="M840 247 l-16.0 8.0 l-0.0 -16.0 Z"/>
+<text x="780.0" y="226" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">AC-OUT-2</text>
+<polyline points="620,318 620,420 1188,420 1188,46" stroke="#007769" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path fill="#007769" d="M620 318 l8.0 16.0 l-16.0 0.0 Z"/>
+<path fill="#007769" d="M1188 46 l8.0 16.0 l-16.0 0.0 Z"/>
+<polyline points="1000,318 1000,420" stroke="#007769" stroke-width="6" fill="none" stroke-linejoin="round" />
+<path fill="#007769" d="M1000 420 l-8.0 -16.0 l16.0 0.0 Z"/>
+<rect x="994" y="414" width="12" height="12" rx="6" fill="#007769" stroke="none" stroke-width="1.5"/>
+<text x="770" y="401" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Charger branch</text>
+<rect x="1067" y="400" width="58" height="40" rx="10" fill="#dcf4ea" stroke="#007769" stroke-width="1.5"/>
+<text x="1096" y="427" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">H1</text>
+<polyline points="1096,440 1096,611" stroke="#1963ae" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path fill="#1963ae" d="M1096 611 l-8.0 -16.0 l16.0 0.0 Z"/>
+<rect x="888" y="412" width="16" height="16" rx="0" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<polyline points="171,611 171,318" stroke="#1963ae" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path fill="#1963ae" d="M171 318 l8.0 16.0 l-16.0 0.0 Z"/>
+<polyline points="490,611 490,318" stroke="#1963ae" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path fill="#1963ae" d="M490 611 l-8.0 -16.0 l16.0 0.0 Z"/>
+<path fill="#1963ae" d="M490 318 l8.0 16.0 l-16.0 0.0 Z"/>
+<polyline points="896,611 896,318" stroke="#1963ae" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path fill="#1963ae" d="M896 611 l-8.0 -16.0 l16.0 0.0 Z"/>
+<path fill="#1963ae" d="M896 318 l8.0 16.0 l-16.0 0.0 Z"/>
+<polyline points="1401,408 1401,611" stroke="#1963ae" stroke-width="4" fill="none" stroke-linejoin="round" />
+<path fill="#1963ae" d="M1401 408 l8.0 16.0 l-16.0 0.0 Z"/>
+<path fill="#1963ae" d="M1401 611 l-8.0 -16.0 l16.0 0.0 Z"/>
+<rect x="64.0" y="467" width="214" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="171" y="491" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">START / STOP or RUN</text>
+<rect x="54.0" y="507" width="224" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="166" y="531" fill="#7046a5" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">PC6 · run feedback</text>
+<polyline points="290,318 290,611" stroke="#7046a5" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path fill="#7046a5" d="M290 611 l-8.0 -16.0 l16.0 0.0 Z"/>
+<rect x="361.0" y="467" width="258" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="490" y="491" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Remote on/off + VE.Bus</text>
+<rect x="360.0" y="507" width="260" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="490" y="531" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Isolated RS-485</text>
+<rect x="809.0" y="467" width="174" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="896" y="491" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Remote on/off</text>
+<rect x="823.5" y="507" width="145" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="896" y="531" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">DC OK return</text>
+<rect x="1012.0" y="467" width="168" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="1096" y="491" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Hall sensor</text>
+<rect x="1009.0" y="507" width="174" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="1096" y="531" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Current to ADC</text>
+<rect x="1281.0" y="467" width="240" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="1401" y="491" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">BMS over CAN</text>
+<rect x="1266.0" y="507" width="270" height="35" rx="4" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="1401" y="531" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Battery limits and status</text>
+<rect x="48" y="611" width="1110" height="222" rx="16" fill="#142e46" stroke="none" stroke-width="1.5"/>
+<text x="171" y="647" fill="#bcd6e9" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">GENERATOR</text>
+<text x="490" y="647" fill="#bcd6e9" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">MULTIPLUS-II</text>
+<text x="896" y="647" fill="#bcd6e9" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">MEAN WELL</text>
+<text x="1096" y="647" fill="#bcd6e9" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">H1</text>
+<path d="M74 665 L1131 665" stroke="#40607b" stroke-width="2" fill="none"/>
+<text x="76" y="712" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start">Victron Charger Board   /   v0.2   ·   STM32G0B1</text>
+<text x="76" y="752" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">Local control   ·   optional ESP32-C3 for Wi-Fi   ·   isolated external Modbus RTU</text>
+<text x="76" y="797" fill="#c5deed" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Generator charging target · MultiPlus-II first, then Mean Well within GX limits.</text>
+<rect x="1310" y="611" width="242" height="222" rx="15" fill="white" stroke="#cbd9e2" stroke-width="1.5"/>
+<text x="1330" y="646" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">SUPERVISION</text>
+<text x="1330" y="688" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Cerbo GX</text>
+<text x="1330" y="721" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Venus OS  /  DVCC</text>
+<text x="1330" y="764" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Enable relay</text>
+<text x="1330" y="798" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">VE.Direct host</text>
+<polyline points="1310,680 1158,680" stroke="#1963ae" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path fill="#1963ae" d="M1158 680 l16.0 -8.0 l-0.0 16.0 Z"/>
+<text x="1234" y="664" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">ENABLE</text>
+<polyline points="1158,763 1310,763" stroke="#1963ae" stroke-width="3" fill="none" stroke-linejoin="round" />
+<path fill="#1963ae" d="M1158 763 l16.0 -8.0 l-0.0 16.0 Z"/>
+<path fill="#1963ae" d="M1310 763 l-16.0 8.0 l-0.0 -16.0 Z"/>
+<text x="1234" y="742" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">VE.Direct</text>
+<text x="1234" y="795" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">2 UARTs</text>
+<rect x="48" y="866" width="1504" height="94" rx="12" fill="#e6edf5" stroke="none" stroke-width="1.5"/>
+<text x="72" y="904" fill="#7046a5" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">v0.2   /   PROPOSED</text>
+<text x="346" y="904" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Dedicated USB bridge and physical UART. Select one GX control source at a time.</text>
+<text x="72" y="940" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">H1 position and BMS link require confirmation. VE.Direct emulation and DVCC control await testing. Protection and transfer switching omitted.</text>
+</g></svg>
