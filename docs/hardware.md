@@ -10,7 +10,7 @@ Pin numbers follow the EasyEDA pads. Check pin 1 on the board before wiring. NC 
 | J104 | Enable and DC OK | Fused +5 V | CONTACT | MW_OK | MW_GND |
 | J105 | MultiPlus K101 | NC | COM | COM | NO |
 | J117 | Mean Well K104 | NC | COM | COM | NO |
-| J113 | Generator | STOP NO | Shared COM | START NC | START NO |
+| J113 | Generator | K103 NO | Shared COM | K102 NC | K102 NO |
 | J107 | Hall sensor 1 | Fused +5 V | GND | OUT | REF |
 | J109 | Hall sensor 2 | Fused +5 V | GND | OUT | REF |
 | OLED101 | Display | GND | 3.3 V | SCL | SDA |
@@ -18,7 +18,7 @@ Pin numbers follow the EasyEDA pads. Check pin 1 on the board before wiring. NC 
 | J102 | VE.Direct, board perspective | GND | RX | TX | NC |
 | J118 | RS-485 test header | A | B | — | — |
 
-Close a dry contact across J104 pins 1 and 2 for enable. Keep the Mean Well return on pin 4 separate from logic ground. J105 and J117 each duplicate COM. J113 instead joins the two relay commons on pin 2. Verify that the generator accepts this arrangement.
+Close a dry contact across J104 pins 1 and 2 for enable. Keep the Mean Well return on pin 4 separate from logic ground. J105 and J117 each duplicate COM. J113 instead joins the two relay commons on pin 2. For [generator wiring](v0.1-generator.md), use pin 1 as the external common in pulse mode and leave pin 2 open. Use pin 2 as the external common only in maintained RUN mode.
 
 The ADS1115 uses address 0x48. H1 OUT and REF feed AIN0 and AIN1. H2 OUT and REF feed AIN2 and AIN3. Calibrate each sensor before interpreting the difference as current.
 
@@ -32,12 +32,12 @@ U101 has two rows of 22 pins on a 2.54 mm pitch, 22.86 mm apart. Numbers below a
 | VE.Bus | BUS_TX, BUS_RX, DIR | 17, 18, 6 |
 | RJ45 indicators and standby | STATUS, STB_CMD | 14, 13 |
 | MultiPlus and Mean Well | K1_CMD, MW_CMD | 10, 11 |
-| Generator START and STOP | K2_CMD, K3_CMD | 1, 12 |
+| Generator K102 selector and K103 gate | K2_CMD, K3_CMD | 1, 12 |
 | Active-low inputs | EN_N, DC_OK_N, PAGE | 7, 2, 21 |
 | ADC I²C | SDA, SCL | 8, 9 |
 | Display I²C | DISP_SDA, DISP_SCL | 15, 16 |
 
-Enable internal pull-ups for the three active-low inputs. The ULN2003LV sinks coil current when its input is high. D112 and D114 indicate coil drive only. Firmware must handle enable, watchdog recovery and mutually exclusive START and STOP commands.
+Enable only the internal pull-ups for the three active-low inputs. The ULN2003LV sinks coil current when its input is high. D112 and D114 indicate coil drive only. Firmware must handle enable, watchdog recovery and mutually exclusive START and STOP commands.
 
 ## VE.Direct routing
 

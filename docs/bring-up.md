@@ -13,7 +13,7 @@ All checks are pending. Start with the charger, inverter, generator and GX disco
 ## Powered checks
 
 - [ ] Use a single current-limited 5 V source. Measure both sides of F101 and the DevKit 3.3 V output. Check peak demand with Wi-Fi and relays active before relying on GX USB power.
-- [ ] Confirm that no relay pulses during boot, reset or watchdog recovery. Exercise each output separately and verify contact continuity at the terminal. Check that START and STOP cannot overlap in firmware.
+- [ ] Confirm that no relay pulses during boot, reset or watchdog recovery. Exercise each output separately and verify contact continuity at the terminal. Verify the [J113 contact paths](v0.1-generator.md) for the selected mode. In pulse mode, verify that K103 opens before K102 changes state.
 - [ ] Test the enable contact, DC OK input and PAGE button. Verify that loss of enable causes the intended safe state.
 - [ ] Scan both I²C buses. Check ADC readings with known sensor outputs and references, including zero current.
 - [ ] Test USB in both plug orientations. Confirm CH340N enumeration, UART direction and non-inverted 19200 baud 8N1 frames before checking GX detection.
