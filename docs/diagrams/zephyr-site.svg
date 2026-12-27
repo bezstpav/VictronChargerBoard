@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920"><title>Zephyr firmware proposal for the v0.1 backup charging branch</title>
+<rect x="0" y="0" width="1500" height="920" rx="0" fill="#f3f6f9" stroke="none" stroke-width="1.5"/>
+<text x="45" y="50" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">ZEPHYR   /   PROPOSED FIRMWARE ARCHITECTURE</text>
+<text x="44" y="109" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="46" font-weight="700" text-anchor="start">Backup charging on v0.1</text>
+<rect x="46" y="145" width="1408" height="84" rx="12" fill="#142e46" stroke="none" stroke-width="1.5"/>
+<text x="76" y="196" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Zephyr Shell</text>
+<text x="398" y="196" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Create instances</text>
+<text x="750" y="196" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Bind services and sensors</text>
+<text x="1228" y="196" fill="white" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Validate + apply</text>
+<path d="M282 186 L342 186" stroke="#9ccbdc" stroke-width="3" fill="none"/>
+<path fill="#9ccbdc" d="M342 186 l-13 -7 v14 Z"/>
+<path d="M643 186 L703 186" stroke="#9ccbdc" stroke-width="3" fill="none"/>
+<path fill="#9ccbdc" d="M703 186 l-13 -7 v14 Z"/>
+<path d="M1120 186 L1180 186" stroke="#9ccbdc" stroke-width="3" fill="none"/>
+<path fill="#9ccbdc" d="M1180 186 l-13 -7 v14 Z"/>
+<rect x="46" y="284" width="350" height="126" rx="14" fill="white" stroke="#cddde6" stroke-width="1.5"/>
+<text x="68" y="319" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">Board sensors</text>
+<text x="68" y="355" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Enable contact  ·  J104</text>
+<text x="68" y="386" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Hall 1  ·  branch current</text>
+<rect x="542" y="284" width="416" height="126" rx="14" fill="white" stroke="#cddde6" stroke-width="1.5"/>
+<text x="564" y="319" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">manager  /  Charge Manager</text>
+<text x="564" y="355" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Enable + limits + measured current</text>
+<text x="564" y="386" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Manual generator readiness</text>
+<rect x="1104" y="284" width="350" height="126" rx="14" fill="white" stroke="#cddde6" stroke-width="1.5"/>
+<text x="1126" y="319" fill="#7046a5" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">gx  /  Virtual MPPT</text>
+<text x="1126" y="355" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Cerbo GX via UART1</text>
+<text x="1126" y="386" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">CH340N  ·  VE.Direct</text>
+<path d="M396 345 L542 345" stroke="#007769" stroke-width="3" fill="none"/>
+<path fill="#007769" d="M542 345 l-13 -7 v14 Z"/>
+<text x="469" y="327" fill="#007769" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Signals</text>
+<path d="M958 320 L1104 320" stroke="#7046a5" stroke-width="3" fill="none"/>
+<path fill="#7046a5" d="M958 320 l13 -7 v14 Z"/>
+<text x="1031" y="303" fill="#7046a5" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Limits</text>
+<path d="M958 388 L1104 388" stroke="#1963ae" stroke-width="3" fill="none"/>
+<path fill="#1963ae" d="M1104 388 l-13 -7 v14 Z"/>
+<text x="1031" y="371" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Telemetry</text>
+<path d="M750 410 L750 489" stroke="#1963ae" stroke-width="3" fill="none"/>
+<path fill="#1963ae" d="M750 489 l-7 -14 h14 Z"/>
+<text x="770" y="456" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">backup.charger</text>
+<rect x="473" y="489" width="554" height="126" rx="14" fill="white" stroke="#cddde6" stroke-width="1.5"/>
+<text x="495" y="524" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">backup  /  Charge Group</text>
+<text x="495" y="560" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Consumes two implicit charger services</text>
+<text x="495" y="591" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Provides one aggregate charger service</text>
+<path d="M750 615 L750 650" stroke="#1963ae" stroke-width="3" fill="none"/>
+<path d="M348 650 L1152 650" stroke="#1963ae" stroke-width="3" fill="none"/>
+<path d="M348 650 L348 706" stroke="#1963ae" stroke-width="3" fill="none"/>
+<path fill="#1963ae" d="M348 706 l-7 -14 h14 Z"/>
+<text x="368" y="684" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">multi.charger</text>
+<path d="M1152 650 L1152 706" stroke="#1963ae" stroke-width="3" fill="none"/>
+<path fill="#1963ae" d="M1152 706 l-7 -14 h14 Z"/>
+<text x="1172" y="684" fill="#1963ae" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">aux.charger</text>
+<rect x="90" y="706" width="516" height="126" rx="14" fill="white" stroke="#cddde6" stroke-width="1.5"/>
+<text x="112" y="741" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">1    MultiPlus-II  /  primary charger</text>
+<text x="112" y="777" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">UART2  ·  isolated VE.Bus  ·  relay K101</text>
+<text x="112" y="808" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Device supplies multi.charger</text>
+<rect x="894" y="706" width="516" height="126" rx="14" fill="white" stroke="#cddde6" stroke-width="1.5"/>
+<text x="916" y="741" fill="#a24818" font-family="Liberation Sans, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">2    Mean Well  /  auxiliary charger</text>
+<text x="916" y="777" fill="#142e46" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">Relay K104  ·  DC OK feedback</text>
+<text x="916" y="808" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start">Device supplies aux.charger</text>
+<text x="750" y="882" fill="#405b70" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle">The PC demo validates these bindings using simulated inputs. No physical commands are sent.</text>
+</svg>

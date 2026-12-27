@@ -1,0 +1,19 @@
+# Virtual resources follow the v0.1 harness. No physical I/O.
+vcb create device.multiplus multi
+vcb set multi.channel uart2
+vcb set multi.enable relay1
+vcb create device.meanwell aux
+vcb set aux.enable relay4
+vcb link sensor.dc_ok aux.feedback
+vcb create block.charge_group backup
+vcb add backup.chargers multi.charger
+vcb add backup.chargers aux.charger
+vcb create service.victron_mppt gx
+vcb set gx.channel uart1
+vcb create block.charge_manager manager
+vcb set manager.charger backup.charger
+vcb link sensor.enable manager.enable
+vcb link sensor.hall1 manager.current
+vcb link gx.limits manager.limits
+vcb link manager.telemetry gx.telemetry
+vcb apply

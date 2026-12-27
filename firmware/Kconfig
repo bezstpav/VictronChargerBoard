@@ -1,0 +1,21 @@
+source "Kconfig.zephyr"
+
+menu "Victron Charger Board"
+
+config VCB_EXTENDED_COMPLETION
+	bool "Extended positional shell completion"
+	depends on SHELL_TAB
+	default y
+	help
+	  Complete linked I/O paths, object arguments, register names and
+	  transport fields. Disable to keep only basic dynamic-name completion.
+
+config VCB_MONITOR
+	bool "Interactive monitor command"
+	depends on SHELL
+	default y
+	help
+	  Include the alternate-screen monitor renderer and its work queue.
+	  Disable to save code, stack and snapshot memory.
+
+endmenu

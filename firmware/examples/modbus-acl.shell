@@ -1,0 +1,14 @@
+# Insert before vcb apply in site-v01.shell. These servers are logical test instances.
+vcb create service.modbus_server internal
+vcb create service.modbus_server external
+vcb set internal.slave_id 1
+vcb set external.slave_id 10
+vcb offset backup.charger 0
+vcb offset multi.charger 100
+vcb offset internal 200
+vcb offset external 225
+vcb grant internal 0x8 216 241
+vcb grant internal 0x8 0 3
+vcb grant internal 0x40 3 3
+vcb grant internal 0x8 100 103
+vcb grant external 0x8 0 2

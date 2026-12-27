@@ -1,0 +1,17 @@
+&uart1 {
+    status = "okay";
+};
+
+/ {
+    mb_uart2: modbus_uart2 {
+        compatible = "zephyr,native-pty-uart";
+        current-speed = <0>;
+        status = "okay";
+    };
+
+    mb_uart6: modbus_uart6 {
+        compatible = "zephyr,native-pty-uart";
+        current-speed = <0>;
+        status = "okay";
+    };
+};

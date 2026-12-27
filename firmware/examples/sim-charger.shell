@@ -1,0 +1,8 @@
+# Insert after the site and ACL setup, before vcb apply.
+vcb create device.sim_charger sim
+vcb set sim.requested_setting 7500
+vcb add backup.chargers sim.charger
+vcb link sim.hall manager.current
+vcb offset sim.charger 300
+vcb grant internal 0x8 300 303
+vcb grant internal 0x40 303 303

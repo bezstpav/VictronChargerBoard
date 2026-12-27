@@ -4,7 +4,7 @@
 
 This 100 × 100 mm, two-layer board connects an ESP32-S3-DevKitC-1 to a Victron Cerbo GX, a MultiPlus, a Mean Well NPP-1700 charger and a generator. It measures two external current sensors and switches low-voltage control signals. Charging current stays off the board.
 
-The firmware goal is to report charger data to the Cerbo GX as a VE.Direct solar charger and respect DVCC limits. This release covers hardware only. Protocol compatibility and control behavior still need bench testing.
+The firmware goal is to report charger data to the Cerbo GX as a VE.Direct solar charger and respect DVCC limits. The v0.1 release covers hardware only. The separate experimental native_sim runtime includes an ideal adjustable charger and has passed Venus OS QEMU checks for live telemetry and DVCC current/voltage control. Physical board firmware, protocol compatibility and control behavior still need hardware bench testing.
 
 ## Interfaces
 
@@ -25,6 +25,7 @@ Keep external equipment disconnected until you have checked relay operation, esp
 
 ## Documentation
 
+- [Zephyr modular runtime and PC simulation](docs/zephyr-runtime.md)
 - [Connector pinout, GPIO assignments and assembly options](docs/hardware.md)
 - [Prototype bring-up checklist](docs/bring-up.md)
 - [Design references](docs/references.md)
