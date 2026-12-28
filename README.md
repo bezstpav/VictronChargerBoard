@@ -26,6 +26,7 @@ Keep external equipment disconnected until you have checked relay operation, esp
 ## Documentation
 
 - [Zephyr modular runtime and PC simulation](docs/zephyr-runtime.md)
+- [Venus OS system simulator and VE.Bus integration](firmware/tests/system_sim/README.md)
 - [Connector pinout, GPIO assignments and assembly options](docs/hardware.md)
 - [Prototype bring-up checklist](docs/bring-up.md)
 - [Design references](docs/references.md)

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup power simulator</title>
+<style>
+:root{color-scheme:dark;--base:#101923;--card:#192735;--line:#33475a;--text:#e5edf5;--muted:#a9bdd0;--accent:#78d5ce}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{width:min(68rem,100%);margin:auto;padding:clamp(1rem,4vw,3rem)}header{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:.4rem 0 1.3rem}h2{font-size:1.04rem;margin:0 0 .75rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+section{padding:1.2rem;background:var(--card);border:1px solid var(--line);border-radius:.7rem}dl{margin:0 0 .75rem}dl div{display:flex;justify-content:space-between;gap:.45rem;padding:.28rem 0}
+dt,label,#connection{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums}form{display:flex;flex-direction:column;gap:.42rem}
+input,button{color:var(--text);background:var(--base);border:1px solid var(--line);border-radius:.35rem;padding:.4rem .65rem;font:inherit}
+button{color:var(--accent);cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent)}
+#message{min-height:1.5rem;color:#ffc58c}a{color:var(--accent)}footer{margin-top:1rem}
+</style>
+<main>
+<header><h1>Backup power simulator</h1><span id="connection" role="status">Connecting…</span></header>
+<div class="grid">
+<section><h2>Generator</h2><dl>
+<div><dt>State</dt><dd id="genState">—</dd></div>
+<div><dt>Voltage</dt><dd id="genVoltage">—</dd></div>
+<div><dt>Frequency</dt><dd id="genFrequency">—</dd></div>
+<div><dt>AC current</dt><dd id="genCurrent">—</dd></div></dl>
+<button id="genOn" type="button">Start</button> <button id="genOff" type="button">Stop</button>
+</section>
+<section><h2>Battery · Pylontech 15S</h2><dl>
+<div><dt>Charge</dt><dd id="batterySoc">—</dd></div>
+<div><dt>Pack voltage</dt><dd id="batteryVoltage">—</dd></div>
+<div><dt>Net current</dt><dd id="batteryCurrent">—</dd></div></dl>
+<form id="batteryForm">
+<label for="capacity">Capacity (Ah)</label><input id="capacity" type="number" step="any" min="0.01" max="100000" required>
+<label for="soc">Initial charge (%)</label><input id="soc" type="number" step="any" min="0" max="100" required>
+<button type="submit">Apply battery settings</button></form>
+</section>
+<section><h2>MultiPlus</h2><dl>
+<div><dt>Mode</dt><dd id="multiMode">—</dd></div>
+<div><dt>DVCC current</dt><dd id="targetCurrent">—</dd></div>
+<div><dt>DVCC voltage</dt><dd id="targetVoltage">—</dd></div>
+<div><dt>Charger current</dt><dd id="chargerCurrent">—</dd></div>
+<div><dt>DC load</dt><dd id="dcPower">—</dd></div>
+<div><dt>VE.Bus replies</dt><dd id="vebus">—</dd></div></dl>
+</section>
+</div>
+<p id="message" role="alert"></p>
+<footer><a href="/gui-v2/" id="venus">Venus OS</a></footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const show = (id, value) => { el(id).textContent = value; };
+const format = (number, unit) => number.toFixed(2) + " " + unit;
+async function api(path, body) {
+  const options = body === undefined ? {} : {method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body)};
+  const response = await fetch("/api/" + path, options);
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error);
+  return payload;
+}
+function render(data) {
+  const {central, battery, multiplus, dc_load, vebus} = data;
+  show("connection", "Connected");
+  show("genState", central.overload ? "Overload · latched off" : central.on ? "Running" : "Off");
+  show("genVoltage", format(central.voltage, "V"));
+  show("genFrequency", format(central.frequency, "Hz"));
+  show("genCurrent", format(central.current, "A"));
+  show("batterySoc", format(battery.soc, "%"));
+  show("batteryVoltage", format(battery.voltage, "V"));
+  show("batteryCurrent", format(battery.current, "A"));
+  show("multiMode", multiplus.mode);
+  show("targetCurrent", multiplus.dvcc_authorized ? format(multiplus.target_current, "A") : "—");
+  show("targetVoltage", multiplus.dvcc_authorized ? format(multiplus.target_voltage, "V") : "—");
+  show("chargerCurrent", format(multiplus.charger_current, "A"));
+  show("dcPower", format(dc_load.power, "W"));
+  show("vebus", vebus.responses);
+  el("genOn").disabled = central.on;
+  el("genOff").disabled = !central.on;
+}
+async function control(path, data) {
+  try { render(await api(path, data)); show("message", ""); }
+  catch (error) { show("message", error.message); }
+}
+async function poll() {
+  try { render(await api("status")); }
+  catch { show("connection", "Disconnected"); }
+  finally { setTimeout(poll, 1000); }
+}
+el("genOn").onclick = () => control("central", {on:true});
+el("genOff").onclick = () => control("central", {on:false});
+el("batteryForm").onsubmit = event => {
+  event.preventDefault();
+  control("battery", {capacity_ah:el("capacity").valueAsNumber, soc:el("soc").valueAsNumber});
+};
+el("venus").href = "http://" + location.hostname + "/gui-v2/";
+api("config").then(cfg => { el("capacity").value = cfg.battery.capacity_ah; el("soc").value = cfg.battery.soc; }).catch(() => {});
+poll();
+</script>
