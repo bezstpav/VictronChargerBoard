@@ -33,6 +33,9 @@ Zephyr sends the charge targets directly. Run `show info multi` in the
 Zephyr shell to see the simulated readings. The simulator logs the settings it
 receives on VE.Bus. This mode needs only Python and the Zephyr build.
 
+Run `python3 firmware/tests/vebus_telemetry.py build-vcb/zephyr/zephyr.exe`
+to check voltage, frequency, power and SOC over the simulated serial link.
+
 ## Run with Venus OS and DVCC
 
 The QEMU guest needs two USB serial adapters. Connect the first to Zephyr's

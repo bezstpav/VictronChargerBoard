@@ -75,6 +75,7 @@ static int64_t last_resend;
 static int64_t last_read;
 static uint8_t read_batch;
 static uint8_t pending_batch;
+static int pending_counter = -1;
 
 static void stuff(uint8_t *frame, size_t *length, uint8_t byte)
 {
@@ -156,6 +157,51 @@ static void send_setting(struct rt_vebus_data *data, const struct rt_node *node,
     data->sync_counter = bus_counter;
 }
 
+/* The checksum covers the stuffed bytes, including any adjustment marker. */
+static bool decode_read_reply(const uint8_t *frame, size_t length, uint16_t values[6])
+{
+    const size_t header_size = 7;
+    uint8_t payload[12];
+    if (length < header_size + sizeof(payload) + 2
+        || frame[4] != 0x00 || frame[5] != 0xE6 || frame[6] != 0x85) {
+        return false;
+    }
+
+    const size_t checksum_pos = length - 2;
+    uint8_t checksum = 1;
+    for (size_t i = 2; i < checksum_pos; i++) {
+        checksum -= frame[i];
+    }
+    if (checksum != frame[checksum_pos]) {
+        return false;
+    }
+
+    size_t read_pos = header_size;
+    for (size_t i = 0; i < sizeof(payload); i++) {
+        if (read_pos == checksum_pos) {
+            return false;
+        }
+        uint8_t byte = frame[read_pos++];
+        if (byte == 0xFA) {
+            if (read_pos == checksum_pos || frame[read_pos] < 0x7A
+                || frame[read_pos] > 0x7F) {
+                return false;
+            }
+            byte = frame[read_pos++] + 0x80;
+        }
+        payload[i] = byte;
+    }
+    if (read_pos != checksum_pos
+        && (read_pos + 1 != checksum_pos || frame[read_pos] != 0xFA)) {
+        return false;
+    }
+
+    for (size_t i = 0; i < sizeof(payload) / 2; i++) {
+        values[i] = payload[i * 2] | ((uint16_t)payload[i * 2 + 1] << 8);
+    }
+    return true;
+}
+
 static void process_frame(struct rt_node *node)
 {
     struct rt_vebus_data *data = node->instance_data;
@@ -190,25 +236,25 @@ static void process_frame(struct rt_node *node)
             const uint8_t *ids = read_batch ? ids1 : ids0;
             pending_batch = read_batch;
             size_t length = build_read(frame, rt_parameter(node, ARG_ADDRESS), ids, 6);
+            pending_counter = frame[3];
             for (size_t i = 0; i < length; i++) {
                 uart_poll_out(worker_uart, frame[i]);
             }
             read_batch ^= 1;
             last_read = k_uptime_get();
         }
-    } else if (rx_buffer[2] == 0xFE && rx_length > 20
-               && rx_buffer[4] == 0x00 && rx_buffer[5] == 0xE6
-               && rx_buffer[6] == 0x85) {
+    } else if (rx_buffer[2] == 0xFE && rx_buffer[3] == pending_counter) {
         uint16_t v[6];
-        for (unsigned i = 0; i < 6; i++) {
-            v[i] = rx_buffer[7 + i * 2] | (rx_buffer[8 + i * 2] << 8);
+        if (!decode_read_reply(rx_buffer, rx_length, v)) {
+            return;
         }
+        pending_counter = -1;
         if (pending_batch) {
             *data->ac_in_p = v[0];
             *data->ac_out_p = v[1];
             *data->ac_in_f = v[2] ? 100000000U / v[2] : 0;
             *data->ac_out_f = v[3] ? 100000000U / v[3] : 0;
-            *data->soc = v[4] * 5;
+            *data->soc = v[4] * 5U;
             *data->dc_u = v[5] * 10;
         } else {
             *data->ac_in_u = v[0] * 10;
@@ -217,8 +263,8 @@ static void process_frame(struct rt_node *node)
             *data->ac_out_i = v[3] * 10;
             *data->dc_u = v[4] * 10;
             *data->dc_i = (int16_t)v[5] * 100;
-            *data->dc_p = (int32_t)*data->dc_u * *data->dc_i / 1000000;
         }
+        *data->dc_p = (int32_t)(((int64_t)*data->dc_u * *data->dc_i) / 1000000);
     }
 }
 
@@ -325,6 +371,11 @@ static enum rt_status init(struct rt_node *node, struct rt_state *state,
         rt_channel_free(channel);
         return RT_INVALID_DATA;
     }
+    rx_length = 0;
+    last_read = 0;
+    last_sync = 0;
+    read_batch = 0;
+    pending_counter = -1;
     worker_node = node;
     if (!worker_started) {
         k_thread_create(&worker_thread, worker_stack,
